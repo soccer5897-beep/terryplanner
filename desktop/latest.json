@@ -1,1 +1,8 @@
-{"version":"2.1.0","date":"2026-12-04","notes":"자동 업데이트, 구글 드라이브 권한 안내 개선","url":"https://github.com/soccer5897-beep/terryplanner/releases/download/v2.1.0/TerryPlanner-Setup-v2.1.0.exe","size":100655157,"sha256":"b092251178cddcc480b4d24d12e66c4f2be73df8ff1d757ec5a7abbde78d9595"}
+{
+ "version": "2.2.0",
+ "date": "2026-12-05",
+ "notes": "구글 캘린더로 보내기 — 설정에서 켜면 \"TerryPlanner\" 캘린더가 만들어지고 일정이 자동으로 들어가 휴대폰 구글 캘린더 위젯에서 바로 보기 가능",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.2.0/TerryPlanner-Setup-v2.2.0.exe",
+ "size": 100616892,
+ "sha256": "a8c101d768fb731c2c7f4fa67f869d15fb348cd2979a8c6e5f03ef0af8691ea3"
+}
