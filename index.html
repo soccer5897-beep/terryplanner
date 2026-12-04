@@ -63,7 +63,7 @@ li.done .ck{background:var(--chk);border-color:var(--chk)}li.done .ck::after{con
 <script src="config.js"></script><script src="sync-core.js"></script>
 <script>
 "use strict";
-const VER='2.0.0',CFG=Object.assign({webClientId:'',driveApi:'https://www.googleapis.com',authUrl:'https://accounts.google.com/o/oauth2/v2/auth'},window.TP_CFG||{});
+const VER='2.0.2',CFG=Object.assign({webClientId:'',driveApi:'https://www.googleapis.com',authUrl:'https://accounts.google.com/o/oauth2/v2/auth'},window.TP_CFG||{});
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),DOW=['일','월','화','수','목','금','토'];
@@ -150,17 +150,19 @@ $('#today').onclick=()=>{const n=new Date();view={y:n.getFullYear(),m:n.getMonth
 {let x0=null;$('.cal').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('.cal').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)(dx<0?$('#next'):$('#prev')).click()})}
 // ---------- Google sign-in (token in the URL fragment; renewed silently when it expires) ----------
 const redirectUri=()=>location.origin+location.pathname;
-function signIn(silent){LS.set('tp_wasIn',1);location.href=CFG.authUrl+'?'+new URLSearchParams({client_id:CFG.webClientId,redirect_uri:redirectUri(),response_type:'token',scope:'https://www.googleapis.com/auth/drive.appdata',include_granted_scopes:'true',prompt:silent?'none':'select_account',state:silent?'s':'i'})}
+function signIn(silent){LS.set('tp_wasIn',1);if(!silent)LS.set('tp_need',null);location.href=CFG.authUrl+'?'+new URLSearchParams({client_id:CFG.webClientId,redirect_uri:redirectUri(),response_type:'token',scope:'https://www.googleapis.com/auth/drive.appdata',include_granted_scopes:'true',prompt:silent?'none':'select_account',state:silent?'s':'i'})}
 function readFragment(){if(!location.hash)return;const h=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname+location.search);
-  if(h.get('access_token'))LS.set('tp_tok',{at:h.get('access_token'),exp:Date.now()+(+h.get('expires_in')-120)*1000});
-  else if(h.get('error')){LS.set('tp_tok',null);if(h.get('state')!=='s')toast('로그인 실패: '+h.get('error'))}}
+  if(h.get('access_token')&&!/drive\.appdata/.test(h.get('scope')||'drive.appdata')){LS.set('tp_tok',null);LS.set('tp_wasIn',null);setTimeout(()=>{$('#login').classList.add('on');alert('구글 화면에서 "Google Drive" 권한 체크박스를 선택해야 동기화됩니다. 다시 로그인해 주세요.')},300);return}
+  if(h.get('access_token')){LS.set('tp_tok',{at:h.get('access_token'),exp:Date.now()+(+h.get('expires_in')-120)*1000});LS.set('tp_need',null)}
+  else if(h.get('error')){LS.set('tp_tok',null);LS.set('tp_need',1);if(h.get('state')!=='s')toast('로그인 실패: '+h.get('error'))}}
 const tokenOk=()=>{const t=LS.get('tp_tok');return t&&t.at&&Date.now()<t.exp?t.at:null};
 // ---------- sync with the Drive app folder ----------
 let busy=false,soonT;const FILE='terryplanner.json';
 function cloud(t,err){const c=$('#cloud');c.textContent=t;c.className=err?'err':''}
 async function g(url,opt={}){const tk=tokenOk();if(!tk)throw Object.assign(new Error('로그인 만료'),{auth:1});const r=await fetch(CFG.driveApi+url,{...opt,headers:{Authorization:'Bearer '+tk,...(opt.headers||{})}});
   if(r.status===401){LS.set('tp_tok',null);throw Object.assign(new Error('로그인 만료'),{auth:1})}if(!r.ok)throw new Error('드라이브 '+r.status);return r}
-async function sync(){if(busy||!navigator.onLine)return;if(!tokenOk()){if(LS.get('tp_wasIn')&&document.visibilityState==='visible'&&!$('#sheet').classList.contains('on')&&!$('#addIn').value)signIn(true);return}
+async function sync(){if(busy||!navigator.onLine)return;if(!tokenOk()){const can=LS.get('tp_wasIn')&&!LS.get('tp_need')&&Date.now()-(LS.get('tp_silentAt')||0)>15*60e3;
+    if(can&&document.visibilityState==='visible'&&!$('#sheet').classList.contains('on')&&!$('#addIn').value){LS.set('tp_silentAt',Date.now());signIn(true)}else if(LS.get('tp_wasIn'))needLogin();return}
   busy=true;cloud('동기화 중…');try{
     const L=await(await g('/drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+encodeURIComponent("name='"+FILE+"'"))).json(),fid=(L.files||[])[0]&&L.files[0].id;
     const R=fid?await(await g('/drive/v3/files/'+fid+'?alt=media')).json():null,res=TPSync.merge(LS.get('tp_base'),data,R);
@@ -171,12 +173,13 @@ async function sync(){if(busy||!navigator.onLine)return;if(!tokenOk()){if(LS.get
     else if(res.changedRemote)await g('/upload/drive/v3/files/'+fid+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});
     LS.set('tp_base',out);LS.set('tp_last',Date.now());cloud('☁ '+new Date().toTimeString().slice(0,5))}
   catch(e){cloud(e.auth?'로그인 필요':'동기화 실패',true);if(e.auth&&!LS.get('tp_wasIn'))$('#login').classList.add('on')}finally{busy=false}}
+function needLogin(){cloud('다시 로그인 ▸',true);$('#cloud').onclick=()=>signIn(false)}
 function syncSoon(){clearTimeout(soonT);soonT=setTimeout(sync,1500)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});addEventListener('online',sync);setInterval(()=>{if(document.visibilityState==='visible')sync()},60e3);
 $('#mBtn').onclick=e=>{e.stopPropagation();$('#mInfo').textContent='버전 '+VER+(LS.get('tp_last')?' · 마지막 동기화 '+new Date(LS.get('tp_last')).toLocaleTimeString().slice(0,-3):'');$('#menu').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!$('#menu').contains(e.target))$('#menu').classList.remove('on')});
 $('#mSync').onclick=()=>{$('#menu').classList.remove('on');tokenOk()?sync():signIn(false)};
-$('#mOut').onclick=()=>{if(!confirm('로그아웃할까요? 이 휴대폰에 저장된 일정 사본도 지웁니다 (구글 드라이브와 PC의 일정은 그대로).'))return;['tp_tok','tp_wasIn','tp_data','tp_base','tp_last'].forEach(k=>localStorage.removeItem(k));location.reload()};
+$('#mOut').onclick=()=>{if(!confirm('로그아웃할까요? 이 휴대폰에 저장된 일정 사본도 지웁니다 (구글 드라이브와 PC의 일정은 그대로).'))return;['tp_tok','tp_wasIn','tp_data','tp_base','tp_last','tp_need','tp_silentAt'].forEach(k=>localStorage.removeItem(k));location.reload()};
 $('#loginBtn').onclick=()=>signIn(false);
 // ---------- start ----------
 readFragment();render();
