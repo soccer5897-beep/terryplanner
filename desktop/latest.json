@@ -1,8 +1,8 @@
 {
- "version": "2.2.1",
- "date": "2026-12-06",
- "notes": "새 버전 알림의 [지금 업데이트] 버튼이 깜빡이도록 변경",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.2.1/TerryPlanner-Setup-v2.2.1.exe",
- "size": 100609714,
- "sha256": "5003b9d30c4bd89400944bda3d0e7415b0c7b1a55d17ec71434918c20dd4a2ce"
+ "version": "2.2.2",
+ "date": "2026-12-07",
+ "notes": "자동 설치 멈춤 수정. [지금 업데이트]가 멈추면 github.com/soccer5897-beep/terryplanner/releases/latest 에서 직접 설치",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.2.2/TerryPlanner-Setup-v2.2.2.exe",
+ "size": 100607374,
+ "sha256": "2c42e5db60cb17434a0a2799408d238b787b18cb6b86a16b6bbaa82b40e557e1"
 }
