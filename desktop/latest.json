@@ -1,8 +1,8 @@
 {
- "version": "2.3.0",
+ "version": "2.3.1",
  "date": "2026-12-07",
- "notes": "일정 알림(10분 전·중요 일정 하루 전), 오른쪽 아래 업데이트 알림. 설치가 멈추면 releases/latest 에서 직접 설치",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.3.0/TerryPlanner-Setup-v2.3.0.exe",
- "size": 100644312,
- "sha256": "72be8ab013d2056772dddfc3bcb9e289af0486092dc39f7075dae0b6dd2e1d58"
+ "notes": "중요 일정 알림 D-1·당일·지난 일정(D+n). 설치가 멈추면 releases/latest 에서 직접 설치",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.3.1/TerryPlanner-Setup-v2.3.1.exe",
+ "size": 100650764,
+ "sha256": "bd6a7e7ec03726cb8fdf06bc41686dde876df40dc910eae7c24c7b6d7eaec554"
 }
