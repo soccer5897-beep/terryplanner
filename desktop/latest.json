@@ -1,8 +1,8 @@
 {
- "version": "2.3.2",
+ "version": "2.3.3",
  "date": "2026-12-10",
- "notes": "일정 알림이 × 를 누를 때까지 남도록 변경. 설치가 멈추면 releases/latest 에서 직접 설치",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.3.2/TerryPlanner-Setup-v2.3.2.exe",
- "size": 100607193,
- "sha256": "1cd3401a6dbe13ba994592ce6a0d1475ad964e4b639359140a78be684a2f7785"
+ "notes": "업데이트 때 \"다른 응용 프로그램에서 사용 중\" 오류 수정. 설치가 멈추면 releases/latest 에서 직접 설치",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.3.3/TerryPlanner-Setup-v2.3.3.exe",
+ "size": 100619559,
+ "sha256": "43d2e12f8cfdcc12ad2f0e4e18e41783bf886309d8ffde775070c566b4fc613f"
 }
