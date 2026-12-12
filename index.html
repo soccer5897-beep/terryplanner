@@ -60,7 +60,7 @@ li.done .ck{background:var(--chk);border-color:var(--chk)}li.done .ck::after{con
 <div id="menu"><button id="mSync">지금 동기화</button><button id="mOut">로그아웃</button><div class="info" id="mInfo"></div></div>
 <div id="login"><img src="icon-192.png" width="72" height="72" alt=""><h2>TerryPlanner</h2><p>PC의 TerryPlanner와 같은 구글 계정으로 로그인하세요.<br>일정은 본인 구글 드라이브의 숨김 앱 폴더에 저장됩니다.</p><button id="loginBtn">구글 계정으로 로그인</button></div>
 <div id="toast"></div>
-<script src="config.js"></script><script src="sync-core.js"></script>
+<script src="config.js"></script><script src="sync-core.js"></script><script src="recur-core.js"></script>
 <script>
 "use strict";
 const VER='2.0.2',CFG=Object.assign({webClientId:'',driveApi:'https://www.googleapis.com',authUrl:'https://accounts.google.com/o/oauth2/v2/auth'},window.TP_CFG||{});
@@ -86,7 +86,8 @@ let data=Object.assign(blank(),LS.get('tp_data')||{}),sel=fmt(new Date()),view={
 function toast(m){const T=$('#toast');T.textContent=m;T.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>T.classList.remove('on'),2000)}
 function persist(){data.updatedAt=Date.now();LS.set('tp_data',data);render();syncSoon()}
 // ---------- items of a day (same rules as the PC app) ----------
-const recFor=(ds,wd)=>(data.recurring||[]).filter(r=>r.days.includes(wd)&&ds>=r.start&&(!r.end||ds<=r.end)).map(r=>({r,st:(data.recurState||{})[r.id+'|'+ds]||{}})).filter(x=>!x.st.skip);
+const recOff=ds=>{const w=parse(ds).getDay();return w===0||w===6||!!(HOL[ds]||(data.holidays||{})[ds])};   // weekend or holiday, for monthly repeat rules
+const recFor=(ds,wd)=>(data.recurring||[]).filter(r=>window.TPRecur?TPRecur.on(r,ds,recOff):(r.days||[]).includes(wd)&&ds>=r.start&&(!r.end||ds<=r.end)).map(r=>({r,st:(data.recurState||{})[r.id+'|'+ds]||{}})).filter(x=>!x.st.skip);
 function itemsOf(ds){const wd=parse(ds).getDay(),out=[];
   (data.spans||[]).filter(s=>s.start<=ds&&s.end>=ds).forEach(s=>out.push({kind:'s',o:s,text:s.text,done:!!s.done,imp:!!s.imp,note:s.note,range:s.start.slice(5).replace('-','/')+'~'+s.end.slice(5).replace('-','/')}));
   recFor(ds,wd).forEach(({r,st})=>out.push({kind:'r',r,st,key:r.id+'|'+ds,text:r.text,done:!!st.done,imp:!!st.imp,note:st.note,time:st.time!=null?st.time:(r.time||''),rec:1}));

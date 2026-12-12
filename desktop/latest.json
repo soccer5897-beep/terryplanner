@@ -1,8 +1,8 @@
 {
- "version": "2.3.3",
- "date": "2026-12-10",
- "notes": "업데이트 때 \"다른 응용 프로그램에서 사용 중\" 오류 수정. 설치가 멈추면 releases/latest 에서 직접 설치",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.3.3/TerryPlanner-Setup-v2.3.3.exe",
- "size": 100619559,
- "sha256": "43d2e12f8cfdcc12ad2f0e4e18e41783bf886309d8ffde775070c566b4fc613f"
+ "version": "2.4.0",
+ "date": "2026-12-12",
+ "notes": "반복 업무에 매월 반복 추가(매월 며칠·N번째 영업일·N번째 요일, 분기·반기 선택). 사용법의 휴대폰 동기화 안내 정정",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.4.0/TerryPlanner-Setup-v2.4.0.exe",
+ "size": 100761532,
+ "sha256": "f28a0e9c38a9f354a99ec5a4c29f71ff6c9894910a6a7314d9cb34c2306605cc"
 }
