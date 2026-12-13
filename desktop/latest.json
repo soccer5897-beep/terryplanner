@@ -1,8 +1,8 @@
 {
- "version": "2.4.0",
- "date": "2026-12-12",
- "notes": "반복 업무에 매월 반복 추가(매월 며칠·N번째 영업일·N번째 요일, 분기·반기 선택). 사용법의 휴대폰 동기화 안내 정정",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.4.0/TerryPlanner-Setup-v2.4.0.exe",
- "size": 100761532,
- "sha256": "f28a0e9c38a9f354a99ec5a4c29f71ff6c9894910a6a7314d9cb34c2306605cc"
+ "version": "2.4.1",
+ "date": "2026-12-13",
+ "notes": "휴대폰 동기화로 다른 기기의 같은 일정이 같은 날 두 번씩 보이던 문제 방지 — 처음 연결하거나 양쪽에서 같은 일정을 넣었을 때 하나로 합침(완료·중요·메모는 합쳐서 남김)",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.4.1/TerryPlanner-Setup-v2.4.1.exe",
+ "size": 100680496,
+ "sha256": "96ec9da38b1b9daf863c0aa7cf817881961e42b3330a8a10a50d7a4f2c7a95f1"
 }
