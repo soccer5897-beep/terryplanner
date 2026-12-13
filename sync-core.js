@@ -28,6 +28,40 @@
     d.spans.sort((a, b) => (a.start || '').localeCompare(b.start || '') || (a.id < b.id ? -1 : 1));
     return d;
   }
+  // Same schedule arriving twice under different ids (another PC or the phone had the same past schedule,
+  // e.g. imported separately): one task the user sees twice on the same day. When such a pair is made of an
+  // item that is new on one side only and an item from the other side, keep one (the older-synced one, else the
+  // smaller id) and fold done / important / memo into it. Duplicates made on purpose on one device are left alone.
+  const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
+  function dedupe(M, B, L, R) {
+    const side = k => (k in B) ? 'B' : (k in L && !(k in R)) ? 'L' : (k in R && !(k in L)) ? 'R' : 'X';
+    const groups = {};
+    Object.keys(M).forEach(k => {
+      const p = k.slice(0, 2); if (p !== 't:' && p !== 's:') return;
+      const v = JSON.parse(M[k]), g = p === 't:' ? 't|' + v.ds + '|' + norm(v.t.text) + '|' + (v.t.time || '') : 's|' + norm(v.text) + '|' + v.start + '|' + v.end;
+      (groups[g] = groups[g] || []).push({ k, v, s: side(k) });
+    });
+    Object.values(groups).forEach(a => {
+      if (a.length < 2) return;
+      const newL = a.filter(x => x.s === 'L'), newR = a.filter(x => x.s === 'R');
+      // only a cross pair counts: the same item new on this side AND new on the other side (first connection,
+      // or typed on both before they synced). A copy made on one device after syncing is left alone.
+      if (!newL.length || !newR.length) return;
+      // pair them up: as many copies go as there are pairs, from the side whose ids sort later,
+      // so every device makes the same choice whichever side is "local" there
+      const minId = arr => arr.map(x => x.k).sort()[0];
+      const keepSide = minId(newL) <= minId(newR) ? newL : newR, dropSide = keepSide === newL ? newR : newL;
+      const pairs = Math.min(newL.length, newR.length);
+      const keep = a.find(x => x.s === 'B') || keepSide.slice().sort((x, y) => x.k < y.k ? -1 : 1)[0], kt = keep.k.startsWith('t:') ? keep.v.t : keep.v;
+      dropSide.slice().sort((x, y) => x.k < y.k ? -1 : 1).slice(0, pairs).forEach(x => {
+        const ot = x.k.startsWith('t:') ? x.v.t : x.v;
+        if (ot.done) kt.done = true; if (ot.imp) kt.imp = true;
+        if (ot.note && ot.note !== kt.note) kt.note = kt.note ? kt.note + '\n' + ot.note : ot.note;
+        delete M[x.k];
+      });
+      M[keep.k] = stable(keep.v);
+    });
+  }
   // returns {data, changedLocal, changedRemote, conflicts}
   function merge(base, local, remote) {
     const B = flatten(base), L = flatten(local), R = flatten(remote), M = {};
@@ -39,6 +73,7 @@
       else { conflicts++; v = (l === undefined) ? r : (r === undefined) ? l : (rt > lt ? r : l); }
       if (v !== undefined) M[k] = v;
     });
+    dedupe(M, B, L, R);
     const data = build(M, local);
     const sig = x => stable(Object.keys(x).sort().map(k => [k, x[k]]));
     const ms = sig(M);
