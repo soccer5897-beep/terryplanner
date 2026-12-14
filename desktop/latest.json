@@ -1,8 +1,8 @@
 {
- "version": "2.4.1",
- "date": "2026-12-13",
- "notes": "휴대폰 동기화로 다른 기기의 같은 일정이 같은 날 두 번씩 보이던 문제 방지 — 처음 연결하거나 양쪽에서 같은 일정을 넣었을 때 하나로 합침(완료·중요·메모는 합쳐서 남김)",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.4.1/TerryPlanner-Setup-v2.4.1.exe",
- "size": 100680496,
- "sha256": "96ec9da38b1b9daf863c0aa7cf817881961e42b3330a8a10a50d7a4f2c7a95f1"
+ "version": "2.4.2",
+ "date": "2026-12-14",
+ "notes": "주말처럼 좁은 칸에서 메모·시간·중요·삭제 버튼이 완료 체크박스를 가리던 문제 수정 — 칸이 좁으면 버튼을 일정 바로 아래에 표시",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.4.2/TerryPlanner-Setup-v2.4.2.exe",
+ "size": 100692304,
+ "sha256": "184d3c55c6fa6b63d04a063722edd9bf19ff0163028b2a9cfdba83e68cf1deeb"
 }
