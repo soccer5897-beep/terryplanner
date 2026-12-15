@@ -1,8 +1,8 @@
 {
- "version": "2.5.0",
- "date": "2026-12-14",
- "notes": "이미 넣어 둔 일정을 반복 업무로 바꾸기 — 일정에 마우스를 올려 ↻(또는 오른쪽 클릭 → 반복 업무로 등록)를 누르면 내용·시간·요일이 채워진 반복 업무 창이 열리고, [추가]하면 그 일정이 반복 업무로 대체됨(완료·중요·메모 유지)",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.5.0/TerryPlanner-Setup-v2.5.0.exe",
- "size": 100686574,
- "sha256": "1ff4354a6e0fda40868706c503fa32b724b2ee8cc95d969f7349eb94ffa07660"
+ "version": "2.6.0",
+ "date": "2026-12-15",
+ "notes": "등록한 반복 업무의 반복 방식 바꾸기 — [반복 업무] 창 목록의 [방식 변경] 또는 달력의 반복 업무에 마우스를 올려 ↻ 를 누르면 매주·매월 며칠·N번째 영업일·N번째 요일 등으로 바꿀 수 있음. 지난 날짜의 완료·메모 기록은 그대로 남음",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.6.0/TerryPlanner-Setup-v2.6.0.exe",
+ "size": 100682165,
+ "sha256": "58923e6b93f5453a1662df08a10afc9c3e8bfd51507e21929aa6841ca50a1324"
 }
