@@ -1,8 +1,8 @@
 {
- "version": "2.4.2",
+ "version": "2.5.0",
  "date": "2026-12-14",
- "notes": "주말처럼 좁은 칸에서 메모·시간·중요·삭제 버튼이 완료 체크박스를 가리던 문제 수정 — 칸이 좁으면 버튼을 일정 바로 아래에 표시",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.4.2/TerryPlanner-Setup-v2.4.2.exe",
- "size": 100692304,
- "sha256": "184d3c55c6fa6b63d04a063722edd9bf19ff0163028b2a9cfdba83e68cf1deeb"
+ "notes": "이미 넣어 둔 일정을 반복 업무로 바꾸기 — 일정에 마우스를 올려 ↻(또는 오른쪽 클릭 → 반복 업무로 등록)를 누르면 내용·시간·요일이 채워진 반복 업무 창이 열리고, [추가]하면 그 일정이 반복 업무로 대체됨(완료·중요·메모 유지)",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.5.0/TerryPlanner-Setup-v2.5.0.exe",
+ "size": 100686574,
+ "sha256": "1ff4354a6e0fda40868706c503fa32b724b2ee8cc95d969f7349eb94ffa07660"
 }
