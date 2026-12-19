@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>TerryPlanner</title>
 <meta name="theme-color" content="#002060"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TerryPlanner">
@@ -183,6 +183,12 @@ $('#mSync').onclick=()=>{$('#menu').classList.remove('on');tokenOk()?sync():sign
 $('#mOut').onclick=()=>{if(!confirm('로그아웃할까요? 이 휴대폰에 저장된 일정 사본도 지웁니다 (구글 드라이브와 PC의 일정은 그대로).'))return;['tp_tok','tp_wasIn','tp_data','tp_base','tp_last','tp_need','tp_silentAt'].forEach(k=>localStorage.removeItem(k));location.reload()};
 $('#loginBtn').onclick=()=>signIn(false);
 // ---------- start ----------
+// 구글 로그인 갱신(자동 이동) 후 돌아오면 화면이 작게(축소된 채) 보이는 경우가 있어, 확대 비율이 틀어졌으면 한 번만 새로 엶 (2026-12-19)
+function fixZoom(){if(!matchMedia('(pointer:coarse)').matches)return;const vv=window.visualViewport,sc=vv?vv.scale:1,w=document.documentElement.clientWidth,sw=screen.width||w,bad=sc<0.95||w>sw*1.15;
+  let tried=null;try{tried=sessionStorage.getItem('tp_zfix')}catch(e){}
+  if(bad&&!tried){try{sessionStorage.setItem('tp_zfix','1')}catch(e){}location.replace(location.pathname+location.search);return}
+  if(!bad){try{sessionStorage.removeItem('tp_zfix')}catch(e){}}}
+addEventListener('load',()=>setTimeout(fixZoom,300));addEventListener('pageshow',e=>{if(e.persisted)setTimeout(fixZoom,300)});
 readFragment();render();
 if(!CFG.webClientId&&!CFG.mock)cloud('설정 필요',true);else if(!tokenOk()&&!LS.get('tp_wasIn'))$('#login').classList.add('on');else sync();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
