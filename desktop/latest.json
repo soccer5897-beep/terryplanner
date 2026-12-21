@@ -1,8 +1,8 @@
 {
- "version": "2.6.0",
- "date": "2026-12-15",
- "notes": "등록한 반복 업무의 반복 방식 바꾸기 — [반복 업무] 창 목록의 [방식 변경] 또는 달력의 반복 업무에 마우스를 올려 ↻ 를 누르면 매주·매월 며칠·N번째 영업일·N번째 요일 등으로 바꿀 수 있음. 지난 날짜의 완료·메모 기록은 그대로 남음",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.6.0/TerryPlanner-Setup-v2.6.0.exe",
- "size": 100682165,
- "sha256": "58923e6b93f5453a1662df08a10afc9c3e8bfd51507e21929aa6841ca50a1324"
+ "version": "2.7.0",
+ "date": "2026-12-21",
+ "notes": "오늘의 한마디를 해마다 새 365개로 — 2027년부터 1월 1일 기준으로 그해 명언·사자성어 365개를 하루에 하나씩 보여 주고, 해가 바뀌면 새 목록으로 바뀜. 삼국지·초한지·춘추전국 사자성어는 한자·뜻·출전을 함께 표시",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.7.0/TerryPlanner-Setup-v2.7.0.exe",
+ "size": 100726866,
+ "sha256": "12da5fd63ce4512b3b9aac2b368769ce62e4332634642d937cd71620b03892be"
 }
