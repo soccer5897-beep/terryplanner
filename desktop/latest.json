@@ -1,8 +1,8 @@
 {
- "version": "2.7.0",
- "date": "2026-12-21",
- "notes": "오늘의 한마디를 해마다 새 365개로 — 2027년부터 1월 1일 기준으로 그해 명언·사자성어 365개를 하루에 하나씩 보여 주고, 해가 바뀌면 새 목록으로 바뀜. 삼국지·초한지·춘추전국 사자성어는 한자·뜻·출전을 함께 표시",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.7.0/TerryPlanner-Setup-v2.7.0.exe",
- "size": 100726866,
- "sha256": "12da5fd63ce4512b3b9aac2b368769ce62e4332634642d937cd71620b03892be"
+ "version": "2.8.0",
+ "date": "2026-12-23",
+ "notes": "연간 달력으로 바로 이동 — 왼쪽 위 연·월을 누르면 그해 12달 달력이 열리고, 연도를 바꾸거나 월·날짜를 눌러 원하는 달로 바로 이동. 공휴일은 빨간색, 오늘과 보고 있는 달은 색으로 표시",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.8.0/TerryPlanner-Setup-v2.8.0.exe",
+ "size": 100729215,
+ "sha256": "2c260d3cc9cd7bb57f76ce74f8f733244d67c42227d23787defad191051d972a"
 }
