@@ -63,7 +63,7 @@ li.done .ck{background:var(--chk);border-color:var(--chk)}li.done .ck::after{con
 <script src="config.js"></script><script src="sync-core.js"></script><script src="recur-core.js"></script>
 <script>
 "use strict";
-const VER='2.7.0',CFG=Object.assign({webClientId:'',driveApi:'https://www.googleapis.com',authUrl:'https://accounts.google.com/o/oauth2/v2/auth'},window.TP_CFG||{});
+const VER='2.8.0',CFG=Object.assign({webClientId:'',driveApi:'https://www.googleapis.com',authUrl:'https://accounts.google.com/o/oauth2/v2/auth'},window.TP_CFG||{});
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),DOW=['일','월','화','수','목','금','토'];
