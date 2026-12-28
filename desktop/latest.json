@@ -1,8 +1,8 @@
 {
- "version": "2.8.0",
- "date": "2026-12-23",
- "notes": "연간 달력으로 바로 이동 — 왼쪽 위 연·월을 누르면 그해 12달 달력이 열리고, 연도를 바꾸거나 월·날짜를 눌러 원하는 달로 바로 이동. 공휴일은 빨간색, 오늘과 보고 있는 달은 색으로 표시",
- "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.8.0/TerryPlanner-Setup-v2.8.0.exe",
- "size": 100729215,
- "sha256": "2c260d3cc9cd7bb57f76ce74f8f733244d67c42227d23787defad191051d972a"
+ "version": "2.9.0",
+ "date": "2026-12-28",
+ "notes": "이 달의 미완료·완료 목록 — 위쪽 \"완료 74 / 81\"을 누르면 보고 있는 달의 미완료 목록이 열리고, [완료]를 누르면 완료 목록으로 바뀜. 목록에서 바로 완료 체크하거나, 내용을 눌러 달력의 그 일정으로 이동",
+ "url": "https://github.com/soccer5897-beep/terryplanner/releases/download/v2.9.0/TerryPlanner-Setup-v2.9.0.exe",
+ "size": 100699215,
+ "sha256": "9a69854f44f8e9a25c01888e06e195135a4ad88051bfcd3960ebb4944e5ea893"
 }
